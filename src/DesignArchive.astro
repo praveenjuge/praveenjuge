@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getImage, Image } from "astro:assets";
 import Layout from "./Layout.astro";
-import { designLabel, designPageHref } from "./design.js";
+import { designLabel, designPageHref, designRange } from "./design.js";
 
 type Props = {
   designs: CollectionEntry<"design">[];
@@ -38,7 +38,10 @@ const designCards = await Promise.all(
   title={page === 1 ? "Designs" : `Designs, page ${page}`}
   description="Praveen Juge's daily UI design archive."
 >
-  <h1 class="mx-auto mb-6 max-w-xl px-4 font-bold">Designs</h1>
+  <h1 class="mx-auto mb-2 max-w-xl px-4 font-bold">Designs</h1>
+  <p class="mx-auto mb-6 max-w-xl px-4 text-gray-600">
+    Daily UI designs, {designRange(designs)}. Page {page} of {pageCount}.
+  </p>
   <section
     id="design-grid"
     class="grid w-full grid-cols-1 gap-2 p-2 sm:grid-cols-2 md:grid-cols-3"
