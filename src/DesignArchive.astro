@@ -39,9 +39,13 @@ const designCards = await Promise.all(
   description="Praveen Juge's daily UI design archive."
 >
   <h1 class="mx-auto mb-2 max-w-xl px-4 font-bold">Designs</h1>
-  <p class="mx-auto mb-6 max-w-xl px-4 text-gray-600">
-    Daily UI designs, {designRange(designs)}. Page {page} of {pageCount}.
-  </p>
+  {
+    designs.length > 0 && (
+      <p class="mx-auto mb-6 max-w-xl px-4 text-gray-600">
+        Daily UI designs, {designRange(designs)}.
+      </p>
+    )
+  }
   <section
     id="design-grid"
     class="grid w-full grid-cols-1 gap-2 p-2 sm:grid-cols-2 md:grid-cols-3"
