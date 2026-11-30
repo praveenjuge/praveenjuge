@@ -9,6 +9,13 @@ const designDate = new Intl.DateTimeFormat("en-US", {
 export const designLabel = (design) =>
   `Design from ${designDate.format(design.data.pubDate)}`;
 
+/** The dates a page of newest-first designs covers, like "Nov 1, 2026 to Oct 3, 2026". */
+export const designRange = (designs) => {
+  const newest = designDate.format(designs[0].data.pubDate);
+  const oldest = designDate.format(designs.at(-1).data.pubDate);
+  return newest === oldest ? newest : `${newest} to ${oldest}`;
+};
+
 // The archive opens with 36 designs and continues in pages of 96. Both are
 // multiples of 6, so every page fills complete rows in the 1, 2 and 3 column
 // grids.
