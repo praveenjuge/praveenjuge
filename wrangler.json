@@ -10,5 +10,11 @@
       "!/_astro/*"
     ]
   },
-  "main": "worker.js"
+  "main": "worker.js",
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": true },
+    "traces": { "enabled": true },
+    "issues": { "enabled": true }
+  }
 }
