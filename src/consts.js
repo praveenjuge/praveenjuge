@@ -31,6 +31,5 @@ export const AUTHOR = {
     appStore: "https://apps.apple.com/in/developer/juge-praveen/id1859809495",
     raycast: "https://www.raycast.com/praveenjuge",
     itch: "https://praveenjuge.itch.io",
-    chromeWebStore: "https://chromewebstore.google.com/detail/teak/negnmfifahnnagnbnfppmlgfajngdpob",
   },
 };
