@@ -39,8 +39,9 @@ import Layout from "../Layout.astro";
     <div class="space-y-3">
       <h2 class="font-semibold text-xl">Where It's Hosted</h2>
       <p>
-        Cloudflare serves the site and keeps short-lived request logs (such as
-        IP address and time) for running and securing it.
+        Cloudflare serves the site. Its Worker logs are on, so Cloudflare
+        records the page requests the Worker handles, including the URL. The
+        site's own code doesn't log anything.
       </p>
     </div>
 
