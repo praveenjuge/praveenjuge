@@ -188,6 +188,11 @@ export default {
 
     const pathname = new URL(request.url).pathname;
 
+    // The old Hugo site's feed; Google still crawls it.
+    if (pathname === "/index.xml") {
+      return Response.redirect(new URL("/blog/rss.xml", request.url), 301);
+    }
+
     if (
       acceptsMarkdown &&
       (pathname === "/" || pathname === "/index.html")
