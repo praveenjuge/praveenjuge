@@ -1,0 +1,2 @@
+# The old Hugo site's feed; Google still crawls it.
+/index.xml /blog/rss.xml 301

@@ -1,6 +1,5 @@
 import { AUTHOR } from "../consts";
 
-// The Worker also serves this file as the Markdown version of the homepage.
 export const GET = ({ site }) => {
   const url = (path) => new URL(path, site).href;
 

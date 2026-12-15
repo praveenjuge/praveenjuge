@@ -3,14 +3,8 @@
   "compatibility_date": "2026-04-22",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page",
-    "binding": "ASSETS",
-    "run_worker_first": [
-      "/*",
-      "!/_astro/*"
-    ]
+    "not_found_handling": "404-page"
   },
-  "main": "worker.js",
   "observability": {
     "enabled": true,
     "logs": { "enabled": true, "invocation_logs": true },
