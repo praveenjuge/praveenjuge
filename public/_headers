@@ -3,3 +3,8 @@
 # visits, which is what slow connections feel most.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Point agents at the machine-readable summary and sitemap on every page,
+# so they don't have to guess where llms.txt lives.
+/*
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </sitemap-index.xml>; rel="sitemap"; type="application/xml"
