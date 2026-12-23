@@ -20,7 +20,7 @@ type Props = {
 };
 
 const { post, newer, older } = Astro.props;
-const { title, pubDate, updatedDate, description } = post.data;
+const { title, pubDate, updatedDate, description, ogImage } = post.data;
 const { Content } = await render(post);
 
 const url = new URL(`/blog/${post.id}/`, Astro.site).href;
@@ -50,7 +50,9 @@ const jsonLd = {
   mainEntityOfPage: url,
   datePublished: pubDate,
   dateModified: updatedDate ?? pubDate,
-  image: `https://mosaic.praveenjuge.com/use?url=${url}`,
+  image: ogImage
+    ? new URL(ogImage.src, Astro.site).href
+    : `https://mosaic.praveenjuge.com/use?url=${url}`,
   wordCount,
   inLanguage: "en",
   author,
@@ -88,6 +90,7 @@ const breadJsonLd = {
   title={title}
   description={description}
   mosaic={true}
+  ogImage={ogImage}
   article={{ publishedTime: pubDate, modifiedTime: updatedDate }}
 >
   <article

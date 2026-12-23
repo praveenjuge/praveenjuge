@@ -9,12 +9,19 @@ const {
   title,
   description = SITE.description,
   mosaic,
+  ogImage,
   article,
   noindex = false,
 } = Astro.props;
 const fullTitle = title ? `${title} | ${AUTHOR.name}` : SITE.title;
 // Mosaic renders 1560×819 JPEGs; the static fallback is 2400×1350.
-const cover = mosaic
+const cover = ogImage
+  ? {
+      url: new URL(ogImage.src, Astro.site).href,
+      width: ogImage.width,
+      height: ogImage.height,
+    }
+  : mosaic
   ? {
       url: `https://mosaic.praveenjuge.com/use?url=${canonicalURL}`,
       width: 1560,

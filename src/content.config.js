@@ -8,10 +8,13 @@ import { rssSchema } from "@astrojs/rss";
 
 const blog = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/blog" }),
-  schema: rssSchema.extend({
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-  }),
+  schema: ({ image }) =>
+    rssSchema.extend({
+      pubDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
+      // A JPEG to share instead of Mosaic's page screenshot.
+      ogImage: image().optional(),
+    }),
 });
 
 const DESIGN_DIRECTORY = "src/content/design";
