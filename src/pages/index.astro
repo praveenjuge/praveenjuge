@@ -12,7 +12,7 @@ import { AUTHOR } from "../consts";
 import { designLabel } from "../design.js";
 import { getNewest } from "../collections.js";
 
-const posts = (await getNewest("blog")).slice(0, 5);
+const posts = (await getNewest("blog")).slice(0, 10);
 const designs = (await getNewest("design")).slice(0, 12);
 
 const projectGroups = [
