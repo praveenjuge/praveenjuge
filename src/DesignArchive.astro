@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getImage, Image } from "astro:assets";
 import Layout from "./Layout.astro";
-import { designLabel, designPageHref, designRange } from "./design.js";
+import { designLabel, designPageHref } from "./design.js";
 
 type Props = {
   designs: CollectionEntry<"design">[];
@@ -39,20 +39,16 @@ const designCards = await Promise.all(
   description="Praveen Juge's daily UI design archive."
 >
   <h1 class="mx-auto mb-2 max-w-xl px-4 font-bold">Designs</h1>
-  {
-    designs.length > 0 && (
-      <p class="mx-auto mb-6 max-w-xl px-4 text-gray-600">
-        Daily UI designs, {designRange(designs)}.
-      </p>
-    )
-  }
+  <p class="mx-auto mb-6 max-w-xl px-4 text-gray-600">
+    A collection of my daily UI designs, newest first.
+  </p>
   <section
     id="design-grid"
     class="grid w-full grid-cols-1 gap-2 p-2 sm:grid-cols-2 md:grid-cols-3"
   >
     {
       designCards.map((design, index) => (
-        <a target="_blank" href={design.imageHref} class="block">
+        <a href={design.imageHref} class="block cursor-zoom-in">
           <Image
             width={DESIGN_PREVIEW_WIDTH}
             height={DESIGN_PREVIEW_HEIGHT}
@@ -81,14 +77,49 @@ const designCards = await Promise.all(
       </div>
     )
   }
+  <dialog
+    id="lightbox"
+    aria-label="Design preview"
+    class="m-0 h-dvh max-h-none w-full max-w-none cursor-zoom-out bg-transparent p-4 backdrop:bg-black/85 open:flex sm:p-12"
+  >
+    <img
+      alt=""
+      class="h-full w-full bg-transparent! bg-contain bg-center bg-no-repeat object-contain"
+    />
+    <button
+      type="button"
+      aria-label="Close"
+      class="absolute top-2 right-2 grid size-10 cursor-pointer place-items-center rounded-full bg-black/60 text-[#fff] focus-visible:outline-2 focus-visible:outline-[#fff]"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M5 5l10 10M15 5L5 15"></path>
+      </svg>
+    </button>
+  </dialog>
 </Layout>
+
+<style is:global>
+  /* Hold the page still behind the open lightbox. */
+  html:has(#lightbox[open]) {
+    overflow: hidden;
+  }
+</style>
 
 <script>
   // Each archive page holds only its own designs, so the first visit stays
   // light. "Load more" is a plain link to the next page; with script it
   // fetches that page and appends its designs here instead.
   const more = document.querySelector<HTMLAnchorElement>("#load-more-designs");
-  const grid = document.querySelector("#design-grid");
+  const grid = document.querySelector<HTMLElement>("#design-grid");
   if (more && grid) {
     more.addEventListener("click", async (event) => {
       event.preventDefault();
@@ -113,5 +144,33 @@ const designCards = await Promise.all(
         more.ariaBusy = null;
       }
     });
+  }
+
+  // Designs open in a lightbox. Each one is still a plain link to its full
+  // image, so modified clicks and visits without script open that instead.
+  // Listening on the grid covers designs added by "Load more" too.
+  const lightbox = document.querySelector<HTMLDialogElement>("#lightbox");
+  const full = lightbox?.querySelector("img");
+  if (grid && lightbox && full) {
+    grid.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const link = (event.target as Element).closest("a");
+      const preview = link?.querySelector("img");
+      if (!link || !preview) return;
+      event.preventDefault();
+      // The grid's copy is already loaded, so it stands in until the full
+      // image arrives.
+      full.style.backgroundImage = `url("${preview.currentSrc}")`;
+      full.alt = preview.alt;
+      full.src = link.href;
+      lightbox.showModal();
+    });
+    full.addEventListener("load", () => {
+      full.style.backgroundImage = "";
+    });
+    // Anywhere closes it, the button included; Escape is built in.
+    lightbox.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("close", () => full.removeAttribute("src"));
   }
 </script>
