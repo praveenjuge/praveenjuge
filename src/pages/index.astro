@@ -4,7 +4,6 @@ import Layout from "../Layout.astro";
 import myPhoto from "../images/praveenjuge.jpg";
 import mynauiLogo from "../images/logos/mynaui.png";
 import niramLogo from "../images/logos/niram.png";
-import oneHourLogo from "../images/logos/onehour.jpg";
 import mosaicLogo from "../images/logos/mosaic.png";
 import practiceLogo from "../images/logos/practice.png";
 import youtubeLogo from "../images/logos/youtube.png";
@@ -36,10 +35,17 @@ const projectGroups = [
             description: "Figma-style comments on your live website.",
           },
           {
+            name: "Aruvi",
+            href: "https://aruvi.praveenjuge.com",
+            logo: "/logos/aruvi.svg",
+            description:
+              "Self-hosted bookmarks, shared by you and your AI agents.",
+          },
+          {
             name: "Mosaic",
             href: "https://mosaic.praveenjuge.com",
             logo: mosaicLogo,
-            description: "Showcase your beautiful website in your OG images",
+            description: "Showcase your beautiful website in your OG images.",
           },
         ],
       },
@@ -72,12 +78,6 @@ const projectGroups = [
             description:
               "Habit tracker with daily check-ins, streaks, and widgets.",
           },
-          {
-            name: "One Hour",
-            href: "https://apps.apple.com/in/app/one-hour-fcb6e1/id6756283371",
-            logo: oneHourLogo,
-            description: "Hourly habit tracker to help you build better habits.",
-          },
         ],
       },
       {
@@ -103,13 +103,7 @@ const projectGroups = [
             name: "MynaUI",
             href: "https://mynaui.com",
             logo: mynauiLogo,
-            description: "TailwindCSS and shadcn/ui UI Kit for Figma and React.",
-          },
-          {
-            name: "MynaUI Icons",
-            href: "https://mynaui.com/icons",
-            logo: mynauiLogo,
-            description: "Beautiful open-source icons for your next project.",
+            description: "Tailwind CSS and shadcn/ui kit for Figma and React, plus free icons.",
           },
           {
             name: "Vadivam",
@@ -117,12 +111,6 @@ const projectGroups = [
             logo: "/logos/vadivam.svg",
             description:
               "Pixel-perfect open-source icons as SVGs and React components.",
-          },
-          {
-            name: "Copy Book",
-            href: "https://mynaui.com/copy",
-            logo: mynauiLogo,
-            description: "Copy book is a collection of commonly used texts.",
           },
         ],
       },
@@ -207,7 +195,7 @@ const linkClass =
     </p>
   </section>
 
-  <section class="overflow-hidden py-16">
+  <section class="overflow-hidden py-12">
     <a
       href="/design/"
       class="-space-x-2 inline-flex animate-[slide_infinite_linear_60s] hover:[animation-play-state:paused] motion-reduce:animate-none"
@@ -228,7 +216,7 @@ const linkClass =
     </a>
   </section>
 
-  <section id="projects" class="mx-auto max-w-xl space-y-16 p-4">
+  <section id="projects" class="mx-auto max-w-xl space-y-12 p-4">
     {
       projectGroups.map((group) => (
         <div>
@@ -239,16 +227,16 @@ const linkClass =
             return (
               <Fragment>
                 {section.label && (
-                  <h3 class="mt-8 text-sm opacity-50">{section.label}</h3>
+                  <h3 class="mt-6 text-sm opacity-60">{section.label}</h3>
                 )}
-                <ul class="mt-4 divide-y divide-current/10 border-t border-current/10">
+                <ul class="mt-3 divide-y divide-current/10 border-t border-current/10">
                   {section.items.map((project) => (
                     <li>
                       <a
                         href={project.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="group flex items-center gap-4 py-4"
+                        class="group flex items-center gap-4 py-3"
                       >
                         {typeof project.logo === "string" ? (
                           <img
@@ -318,7 +306,7 @@ const linkClass =
                 </span>
                 <time
                   datetime={post.data.pubDate.toISOString()}
-                  class="shrink-0 text-sm tabular-nums opacity-50"
+                  class="shrink-0 text-sm tabular-nums opacity-60"
                 >
                   {postDate.format(post.data.pubDate)}
                 </time>
